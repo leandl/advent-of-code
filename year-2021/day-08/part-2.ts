@@ -28,7 +28,7 @@ function decodeEntry(entry: Entry): number {
     }
   }
 
-  // Dígitos com 6 segmentos → 0, 6, 9
+  // Dígitos com 6 segmentos -> 0, 6, 9
   const length6 = patterns.filter((p) => p.length === 6);
 
   for (const p of length6) {
@@ -41,7 +41,7 @@ function decodeEntry(entry: Entry): number {
     }
   }
 
-  // Dígitos com 5 segmentos → 2, 3, 5
+  // Dígitos com 5 segmentos -> 2, 3, 5
   const length5 = patterns.filter((p) => p.length === 5);
 
   for (const p of length5) {

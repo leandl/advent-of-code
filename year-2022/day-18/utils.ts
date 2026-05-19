@@ -117,10 +117,10 @@ export function exteriorSurfaceArea(cubes: Set<string>): number {
       const nk = key(nx, ny, nz);
 
       if (cubes.has(nk)) {
-        // encostou na lava → face externa
+        // encostou na lava -> face externa
         area++;
       } else {
-        // ar → continua BFS
+        // ar -> continua BFS
         if (!visited.has(nk)) {
           queue.push([nx, ny, nz]);
         }

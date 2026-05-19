@@ -36,7 +36,7 @@ export function part1Run(points: Point[]) {
       if (!tie) {
         areas.set(closest, (areas.get(closest) || 0) + 1);
 
-        // Se tocar a borda → infinito
+        // Se tocar a borda -> infinito
         if (x === minX || x === maxX || y === minY || y === maxY) {
           infinite.add(closest);
         }

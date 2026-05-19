@@ -2,9 +2,9 @@ function cleanString(str: string): string {
   let newStr: string = str.slice(1, -1);
 
   newStr = newStr
-    .replace(/\\"/g, '"') // \" → "
-    .replace(/\\x[0-9a-f]{2}/gi, "_") // \xNN → 1 caractere
-    .replace(/\\\\/g, "\\"); // \\ → \
+    .replace(/\\"/g, '"') // \" -> "
+    .replace(/\\x[0-9a-f]{2}/gi, "_") // \xNN -> 1 caractere
+    .replace(/\\\\/g, "\\"); // \\ -> \
 
   return newStr;
 }

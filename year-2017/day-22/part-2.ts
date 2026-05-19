@@ -33,10 +33,10 @@ export function part2Run(grid: Grid) {
 
     // decidir direção
     if (state === 0)
-      dir = (dir + 3) % 4; // clean → left
+      dir = (dir + 3) % 4; // clean -> left
     else if (state === 2)
-      dir = (dir + 1) % 4; // infected → right
-    else if (state === 3) dir = (dir + 2) % 4; // flagged → reverse
+      dir = (dir + 1) % 4; // infected -> right
+    else if (state === 3) dir = (dir + 2) % 4; // flagged -> reverse
 
     // atualizar estado
     if (state === 0) {

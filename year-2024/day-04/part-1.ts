@@ -4,7 +4,7 @@ function countStringInAllDirections(word: string, grid: string[]): number {
 
   // 8 direções possíveis (linha, coluna)
   const directions = [
-    [0, 1], // direita →
+    [0, 1], // direita ->
     [0, -1], // esquerda ←
     [1, 0], // baixo ↓
     [-1, 0], // cima ↑

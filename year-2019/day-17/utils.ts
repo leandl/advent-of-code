@@ -1,4 +1,4 @@
-import { IntcodeComputer } from "../../utils/intcode-computer";
+import { IntcodeComputer } from "../intcode-computer";
 import { Grid } from "../../utils/parsers";
 
 export type Position = { x: number; y: number };

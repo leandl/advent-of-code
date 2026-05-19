@@ -25,11 +25,11 @@ export function part1Run(grid: Grid) {
     const key = `${x},${y}`;
 
     if (infected.has(key)) {
-      // infected → vira direita
+      // infected -> vira direita
       dir = (dir + 1) % 4;
       infected.delete(key); // limpa
     } else {
-      // clean → vira esquerda
+      // clean -> vira esquerda
       dir = (dir + 3) % 4;
       infected.add(key); // infecta
       infectionBursts++;

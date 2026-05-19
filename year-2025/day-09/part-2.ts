@@ -26,7 +26,7 @@ function buildEdgeBoundingBoxes(vertices: Point[]): EdgeBoundingBox[] {
     });
   }
 
-  // último → primeiro (fecha o polígono)
+  // último -> primeiro (fecha o polígono)
   const last = vertices[count - 1];
   const first = vertices[0];
   edgeBoxes.push({
@@ -48,7 +48,7 @@ function rectangleIsClearOfEdges(
   minX: number,
   minY: number,
   maxX: number,
-  maxY: number
+  maxY: number,
 ): boolean {
   for (const edge of edgeBoxes) {
     // Se houver interseção, o retângulo não está completamente livre

@@ -66,12 +66,12 @@ function solveMachine(pattern: boolean[], buttonGroups: number[][]): number {
     if (!pivotPos.includes(col)) freeVars.push(col);
   }
 
-  // se não há variáveis livres → solução única
+  // se não há variáveis livres -> solução única
   if (freeVars.length === 0) {
     return x0.reduce((a, b) => a + b, 0);
   }
 
-  // se há variáveis livres → gerar todas combinações
+  // se há variáveis livres -> gerar todas combinações
   const k = freeVars.length;
   let best = Infinity;
 
@@ -96,7 +96,7 @@ function solveMachine(pattern: boolean[], buttonGroups: number[][]): number {
 
     best = Math.min(
       best,
-      x.reduce((a, b) => a + b, 0)
+      x.reduce((a, b) => a + b, 0),
     );
   }
 
@@ -110,7 +110,7 @@ export function part1Run(lines: string[]): number {
   for (const instruction of instructions) {
     sun += solveMachine(
       instruction.indicatorPattern,
-      instruction.buttonToggleGroups
+      instruction.buttonToggleGroups,
     );
   }
 

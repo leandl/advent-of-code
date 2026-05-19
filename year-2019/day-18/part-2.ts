@@ -69,7 +69,7 @@ export function part2Run(grid: Grid<string>): number {
       for (const edge of graph2[from]) {
         const keyBit = keyMaskById[edge.to];
 
-        // não é key → ignora
+        // não é key -> ignora
         if (keyBit === 0) continue;
 
         // já pegou

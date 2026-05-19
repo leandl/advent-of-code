@@ -85,7 +85,7 @@ export function simulateButtonPresses(
   for (let i = 0; i < presses; i++) {
     const queue: Pulse[] = [];
 
-    // botão → broadcaster
+    // botão -> broadcaster
     queue.push({
       from: "button",
       to: "broadcaster",

@@ -8,7 +8,7 @@ export function part2Run(passcode: string): number {
   while (stack.length > 0) {
     const { x, y, path } = stack.pop()!;
 
-    // Chegou ao cofre → atualiza e NÃO continua
+    // Chegou ao cofre -> atualiza e NÃO continua
     if (x === 3 && y === 3) {
       if (path.length > longest) longest = path.length;
       continue;

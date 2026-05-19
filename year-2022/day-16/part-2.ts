@@ -44,7 +44,7 @@ export function part2Run(graph: Map<string, Valve>): number {
   for (const [mask, val] of best) {
     const complement = fullMask ^ mask;
 
-    // pode não existir exatamente esse complemento → tenta todos submasks
+    // pode não existir exatamente esse complemento -> tenta todos submasks
     let sub = complement;
     while (true) {
       const v2 = best.get(sub) ?? 0;

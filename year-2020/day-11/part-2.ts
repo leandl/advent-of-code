@@ -24,7 +24,7 @@ function countVisibleOccupied(
         break;
       }
 
-      // floor → keep looking
+      // floor -> keep looking
       nr += dr;
       nc += dc;
     }

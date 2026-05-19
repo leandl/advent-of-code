@@ -32,19 +32,19 @@ export function part1Run(grid: Grid<string>): number {
         const nr = r + dr;
         const nc = c + dc;
 
-        // Fora do grid → conta perímetro
+        // Fora do grid -> conta perímetro
         if (nr < 0 || nr >= rows || nc < 0 || nc >= cols) {
           perimeter++;
           continue;
         }
 
-        // Tipo diferente → conta perímetro
+        // Tipo diferente -> conta perímetro
         if (grid[nr][nc] !== plant) {
           perimeter++;
           continue;
         }
 
-        // Mesmo tipo e não visitado → expande região
+        // Mesmo tipo e não visitado -> expande região
         if (!visited[nr][nc]) {
           visited[nr][nc] = true;
           queue.push([nr, nc]);

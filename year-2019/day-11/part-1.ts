@@ -1,4 +1,4 @@
-import { IntcodeComputer } from "../../utils/intcode-computer";
+import { IntcodeComputer } from "../intcode-computer";
 
 export function part1Run(program: number[]) {
   const computer = new IntcodeComputer(program);

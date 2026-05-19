@@ -1,4 +1,4 @@
-import { IntcodeComputer } from "../../utils/intcode-computer";
+import { IntcodeComputer } from "../intcode-computer";
 
 function isPulled(program: number[], x: number, y: number): number {
   const computer = new IntcodeComputer([...program]);

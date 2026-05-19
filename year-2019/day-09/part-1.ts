@@ -1,4 +1,4 @@
-import { IntcodeComputer } from "../../utils/intcode-computer";
+import { IntcodeComputer } from "../intcode-computer";
 import { BoostParams } from "./utils";
 
 export function part1Run({ program, input }: BoostParams) {

@@ -14,7 +14,7 @@ function trailheadRating(grid: GridNumber, start: Point): number {
 
     const height = grid[r][c];
 
-    // Base: chegou a um 9 → uma trilha válida
+    // Base: chegou a um 9 -> uma trilha válida
     if (height === 9) {
       return 1;
     }

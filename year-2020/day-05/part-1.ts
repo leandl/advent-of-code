@@ -1,8 +1,8 @@
 function decodeSeat(pass: string): number {
-  // Primeiros 7 caracteres → linha
+  // Primeiros 7 caracteres -> linha
   const rowBinary = pass.slice(0, 7).replace(/F/g, "0").replace(/B/g, "1");
 
-  // Últimos 3 caracteres → coluna
+  // Últimos 3 caracteres -> coluna
   const colBinary = pass.slice(7).replace(/L/g, "0").replace(/R/g, "1");
 
   const row = parseInt(rowBinary, 2);

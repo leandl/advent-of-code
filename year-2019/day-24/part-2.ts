@@ -55,16 +55,16 @@ function countNeighbors(
       if (!inner) continue;
 
       if (x === 1 && y === 2) {
-        // vindo de cima → linha 0
+        // vindo de cima -> linha 0
         for (let i = 0; i < SIZE; i++) if (inner[0][i] === "#") count++;
       } else if (x === 3 && y === 2) {
-        // vindo de baixo → linha 4
+        // vindo de baixo -> linha 4
         for (let i = 0; i < SIZE; i++) if (inner[4][i] === "#") count++;
       } else if (x === 2 && y === 1) {
-        // vindo da esquerda → coluna 0
+        // vindo da esquerda -> coluna 0
         for (let i = 0; i < SIZE; i++) if (inner[i][0] === "#") count++;
       } else if (x === 2 && y === 3) {
-        // vindo da direita → coluna 4
+        // vindo da direita -> coluna 4
         for (let i = 0; i < SIZE; i++) if (inner[i][4] === "#") count++;
       }
 

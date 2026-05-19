@@ -2,9 +2,9 @@ function addCharString(str: string): string {
   let newStr: string = str.slice(1, -1);
 
   newStr = newStr
-    .replace(/\\"/g, '///"') // \" → ///"
-    .replace(/\\x([0-9a-f]{2})/gi, "//x$1") // \xNN → //xNN
-    .replace(/\\\\/g, "////"); // \\ → ////
+    .replace(/\\"/g, '///"') // \" -> ///"
+    .replace(/\\x([0-9a-f]{2})/gi, "//x$1") // \xNN -> //xNN
+    .replace(/\\\\/g, "////"); // \\ -> ////
 
   newStr = `"/"${newStr}/""`;
 

@@ -1,11 +1,11 @@
-import { IntcodeComputer } from "../../utils/intcode-computer";
+import { IntcodeComputer } from "../intcode-computer";
 
 export function runSpringdroid(program: number[], script: string[]): number {
   const computer = new IntcodeComputer([...program]);
 
   const inputQueue: number[] = [];
 
-  // script → ASCII
+  // script -> ASCII
   for (const line of script) {
     for (const ch of line) {
       inputQueue.push(ch.charCodeAt(0));

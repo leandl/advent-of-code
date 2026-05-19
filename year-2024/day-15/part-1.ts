@@ -6,7 +6,7 @@ export function part1Run({ grid, moves, robot: start }: WarehouseState) {
   function move(nr: number, nc: number) {
     const target = grid[nr][nc];
 
-    // vazio → anda
+    // vazio -> anda
     if (target === ".") {
       grid[robot.r][robot.c] = ".";
       grid[nr][nc] = "@";
@@ -14,7 +14,7 @@ export function part1Run({ grid, moves, robot: start }: WarehouseState) {
       return;
     }
 
-    // caixa → tenta empurrar cadeia
+    // caixa -> tenta empurrar cadeia
     if (target === "O") {
       const dr = nr - robot.r;
       const dc = nc - robot.c;
@@ -28,7 +28,7 @@ export function part1Run({ grid, moves, robot: start }: WarehouseState) {
         cc += dc;
       }
 
-      // se não achou espaço → cancela
+      // se não achou espaço -> cancela
       if (grid[cr][cc] !== ".") return;
 
       // move a última caixa

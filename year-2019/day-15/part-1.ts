@@ -1,4 +1,4 @@
-import { IntcodeComputer } from "../../utils/intcode-computer";
+import { IntcodeComputer } from "../intcode-computer";
 import { Direction, DIRS, key, OPPOSITE, Position } from "./utils";
 
 function bfs(

@@ -1,4 +1,4 @@
-import { IntcodeComputer } from "../../utils/intcode-computer";
+import { IntcodeComputer } from "../intcode-computer";
 import { buildPath, compress, getGrid } from "./utils";
 
 export function part2Run(program: number[]): number {

@@ -13,7 +13,7 @@ export function part1Run(banks: number[]) {
 
     seen.add(state);
 
-    // encontra o banco com mais blocos (empate → menor índice)
+    // encontra o banco com mais blocos (empate -> menor índice)
     let maxBlocks = Math.max(...memory);
     let index = memory.indexOf(maxBlocks);
 

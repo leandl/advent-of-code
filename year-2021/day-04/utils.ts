@@ -16,7 +16,7 @@ export function parseBingoInput(lines: string[]): BingoInput {
   for (let i = 1; i < lines.length; i++) {
     const line = lines[i].trim();
 
-    // Linha vazia → separador de boards
+    // Linha vazia -> separador de boards
     if (line === "") {
       if (currentBoard.length === 5) {
         boards.push(currentBoard);
