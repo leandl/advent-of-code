@@ -1,127 +1,53 @@
+import * as readline from "readline";
 import { IntcodeComputer } from "../intcode-computer";
+import { send, combinations, scriptToFinalRoom } from "./utils";
 
-export function part1Run(program: number[]) {
-  const comp = new IntcodeComputer(program);
+const allitemsInFinalRoom = [
+  "mug",
+  "asterisk",
+  "jam",
+  "klein bottle",
+  "tambourine",
+  "polygon",
+  "cake",
+];
 
-  // ===== ASCII helper =====
-  const runAscii = (inputStr: string): string => {
-    const inputQueue = inputStr.split("").map((c) => c.charCodeAt(0));
-    let output = "";
+export async function part1Run(program: number[]) {
+  const computer = new IntcodeComputer(program);
 
-    while (!comp.isHalted()) {
-      const out = comp.runUntilOutput(() => {
-        if (inputQueue.length === 0) return 0;
-        return inputQueue.shift()!;
-      });
-
-      if (out === null) break;
-      output += String.fromCharCode(out);
-    }
-
-    return output;
-  };
-
-  const cmd = (s: string) => runAscii(s + "\n");
-
-  // ===== SCRIPT DE EXPLORAÇÃO =====
-  // ⚠️ Esse script depende do seu input (mapa fixo do puzzle)
-  // Esse é um caminho comum usado pela galera (pode variar se você explorou diferente)
-
-  const script = [
-    "south",
-    "take sand",
-
-    "south",
-    "take space law space brochure",
-
-    "north",
-    "north",
-    "west",
-    "take wreath",
-
-    "east",
-    "north",
-    "take pointer",
-
-    "south",
-    "west",
-    "take prime number",
-
-    "east",
-    "north",
-    "west",
-    "take mutex",
-
-    "east",
-    "south",
-    "east",
-    "take asterisk",
-
-    "west",
-    "south",
-    "west",
-    "south",
-    "take loom",
-
-    // ir até checkpoint
-    "north",
-    "east",
-    "north",
-    "west",
-  ];
-
-  for (const s of script) {
-    cmd(s);
+  for (const command of scriptToFinalRoom) {
+    send(computer, command);
   }
 
-  const ALL_ITEMS = [
-    "asterisk",
-    "mutex",
-    "loom",
-    "sand",
-    "space law space brochure",
-    "wreath",
-    "pointer",
-    "prime number",
-  ];
+  const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout,
+  });
 
-  function* subsets(items: string[]) {
-    const n = items.length;
-    for (let mask = 0; mask < 1 << n; mask++) {
-      const res: string[] = [];
-      for (let i = 0; i < n; i++) {
-        if (mask & (1 << i)) res.push(items[i]);
-      }
-      yield res;
-    }
-  }
-
-  // ===== BRUTE FORCE DO PESO =====
-  for (const combo of subsets(ALL_ITEMS)) {
-    // drop tudo
-    for (const item of ALL_ITEMS) {
-      cmd(`drop ${item}`);
+  for (const combo of combinations(allitemsInFinalRoom)) {
+    for (const item of allitemsInFinalRoom) {
+      send(computer, `drop ${item}`);
     }
 
-    // pega subset
     for (const item of combo) {
-      cmd(`take ${item}`);
+      send(computer, `take ${item}`);
     }
 
-    const out = cmd("north");
+    send(computer, "east");
 
-    console.log(out);
+    // roda até resposta
+    while (true) {
+      const res = computer.run();
 
-    if (!out.includes("Alert")) {
-      // extrai senha (número no texto)
-      const match = out.match(/\d+/);
-      if (match) {
-        return Number(match[0]);
+      if (res.type === "output") {
+        const char = String.fromCharCode(res.value);
+        process.stdout.write(char);
       }
 
-      return out; // fallback
+      if (res.type === "need_input" || res.type === "halt") {
+        break;
+      }
     }
   }
-
-  throw new Error("nenhuma combinação funcionou");
+  rl.close();
 }
