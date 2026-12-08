@@ -10,6 +10,16 @@ export class Queue<T> {
   private tail: QueueNode<T> | null = null;
   private length = 0;
 
+  static from<T>(values: Iterable<T>): Queue<T> {
+    const queue = new Queue<T>();
+
+    for (const value of values) {
+      queue.enqueue(value);
+    }
+
+    return queue;
+  }
+
   enqueue(value: T): void {
     const node = new QueueNode(value);
 
